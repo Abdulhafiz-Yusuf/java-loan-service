@@ -2,6 +2,9 @@
 FROM openjdk:28-ea-17-jdk-slim
 
 
+# Install curl so the docker-compose healthcheck can call /actuator/health
+RUN apt-get update && apt-get install -y --no-install-recommends curl     && rm -rf /var/lib/apt/lists/*
+
 # Add the application's jar to the image
 COPY target/loanservice-0.0.1-SNAPSHOT.jar loanservice-0.0.1-SNAPSHOT.jar
 
